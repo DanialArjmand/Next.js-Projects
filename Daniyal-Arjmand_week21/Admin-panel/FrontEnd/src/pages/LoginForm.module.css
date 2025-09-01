@@ -1,0 +1,230 @@
+* {
+  padding: 0;
+  margin: 0;
+  box-sizing: border-box;
+}
+
+.pageContainer {
+  width: 100%;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: url(../assets/blob-scene-haikei.svg);
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position: center;
+}
+
+.headerText {
+  padding: 16px 8px;
+  text-align: center;
+  color: #282828;
+  margin: 5px 0 35px;
+  font-family: "Kalameh Bold", sans-serif;
+}
+
+.formLogin {
+  max-width: 470px;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: center;
+  background-color: #fff;
+  border: 1px solid #e4e4e4;
+  border-radius: 40px;
+  font-family: "Vazirmatn", sans-serif;
+}
+
+.logo {
+  padding: 25px 10px 10px;
+}
+
+.textLogin {
+  font-size: 24px;
+  font-weight: 500;
+  padding: 10px 10px 25px;
+  color: #282828;
+}
+
+.inputLogin {
+  width: 100%;
+  max-width: 400px;
+  height: 53px;
+  background-color: #f2f2f2;
+  border-radius: 15px;
+  border: none;
+  text-align: right;
+  padding: 15px;
+  font-family: "Vazirmatn", sans-serif;
+  border: 2px solid transparent;
+}
+
+.inputLogin:focus {
+  outline: none;
+  border: 2px solid #3299ff;
+}
+
+.buttonLogin {
+  width: 100%;
+  max-width: 400px;
+  height: 53px;
+  border-radius: 15px;
+  margin-top: 30px;
+  background-color: #55a3f0;
+  border: none;
+  font-size: 20px;
+  font-weight: 600;
+  color: #fff;
+  font-family: "Vazirmatn", sans-serif;
+  cursor: pointer;
+  outline: none;
+}
+
+.linkLogin {
+  width: 100%;
+  max-width: 400px;
+  color: #3a8bed;
+  text-decoration: none;
+  font-size: 16px;
+  font-weight: 400;
+  text-align: right;
+  margin: 15px 0;
+}
+
+.buttonLogin:hover {
+  background-color: #367dc4;
+  transition: all 0.1s ease-in-out;
+}
+
+.linkLogin:hover {
+  color: #2e6ebc;
+}
+
+.errorContainer {
+  width: 100%;
+  max-width: 400px;
+  height: 20px;
+  display: flex;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.errorText {
+  width: 100%;
+  color: #ff4d4f;
+  font-size: 0.8rem;
+  text-align: right;
+}
+
+.passwordWrapper {
+  position: relative;
+  width: 100%;
+  max-width: 400px;
+  height: 53px;
+}
+
+.passwordWrapper .inputLogin {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+}
+
+.togglePasswordBtn {
+  height: 20px;
+  position: absolute;
+  left: 15px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 1.2rem;
+  padding: 0;
+  color: #555;
+  outline: none;
+}
+
+.inputError {
+  border: 2px solid #ff4d4f !important;
+  background-color: #fff2f2;
+}
+
+.inputError:focus {
+  border-color: #ff4d4f !important;
+}
+
+.buttonLogin:disabled {
+  background-color: #a0c9f0;
+  cursor: not-allowed;
+}
+
+@media (max-width: 1024px) {
+}
+
+@media (max-width: 768px) {
+  .formLogin {
+    max-width: 450px;
+    margin-top: 20px;
+  }
+}
+
+@media (max-width: 480px) {
+  .pageContainer {
+    justify-content: flex-start;
+    padding-top: 5vh;
+  }
+
+  .formLogin {
+    width: 90%;
+    border-radius: 25px;
+    padding: 15px;
+  }
+
+  .headerText {
+    font-size: 1.5rem;
+    margin-bottom: 20px;
+  }
+
+  .textLogin {
+    font-size: 1.25rem;
+    padding-bottom: 20px;
+  }
+
+  .logo {
+    padding-top: 15px;
+    width: 60px;
+  }
+
+  .buttonLogin {
+    font-size: 18px;
+    height: 50px;
+  }
+}
+
+@media (max-width: 420px) {
+  .formLogin {
+    padding: 10px;
+  }
+  .inputLogin {
+    height: 50px;
+  }
+}
+
+@media (max-width: 360px) {
+  .headerText {
+    font-size: 1.3rem;
+  }
+
+  .textLogin {
+    font-size: 1.1rem;
+  }
+
+  .buttonLogin {
+    margin-top: 20px;
+  }
+  .linkLogin {
+    font-size: 14px;
+  }
+}

@@ -1,0 +1,531 @@
+.pageContainer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background-color: #f7f8f8;
+  font-family: "Vazirmatn", sans-serif;
+  padding-bottom: 10px;
+  min-height: 100vh;
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 95%;
+  max-width: 1140px;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  height: 68px;
+  background-color: #fff;
+  border: 1px solid #e4e4e4;
+  border-radius: 16px;
+  margin-top: 15px;
+}
+
+.searchProduct {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 400px;
+}
+
+.searchProduct img {
+  padding-right: 20px;
+}
+
+.searchProduct input {
+  width: 100%;
+  text-align: right;
+  height: 50px;
+  margin: 0 10px;
+  font-family: "Vazirmatn", sans-serif;
+  border: none;
+  outline: none;
+  font-size: 16px;
+  font-weight: 400;
+}
+
+.adminStyles {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 50px;
+  border-right: 1px solid #e4e4e4;
+  padding-right: 10px;
+}
+
+.adminStyles button {
+  width: 30px;
+  height: 40px;
+  margin-left: 10px;
+  border: none;
+  outline: none;
+  background-color: transparent;
+  cursor: pointer;
+}
+
+.iconLogout {
+  width: 100%;
+  height: 100%;
+}
+
+.iconLogout:hover {
+  color: #55a3f0;
+}
+
+.adminStyles p {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  text-align: right;
+  padding: 0 13px;
+  font-size: 16px;
+  font-weight: 400;
+  color: #282828;
+  line-height: 17px;
+  text-shadow: 1px 0 #e4e4e480, 1px 0 #e4e4e480, 0 1px #e4e4e480,
+    0 -1px #e4e4e480;
+}
+
+.adminStyles span {
+  font-size: 14px;
+  font-weight: 300;
+  color: #282828;
+}
+
+.main {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.headTitle {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  padding: 40px 0 15px;
+}
+
+.headTitle button {
+  width: 132px;
+  height: 45px;
+  background-color: #55a3f0;
+  color: #fff;
+  border: none;
+  border-radius: 10px;
+  font-family: "Vazirmatn", sans-serif;
+  cursor: pointer;
+  font-size: 16px;
+  font-weight: 400;
+}
+
+.buttonContainer {
+  /* width: 279px; */
+  display: flex;
+}
+
+.addButton {
+  margin-left: 15px;
+}
+
+.cancelButton {
+  margin-left: 15px;
+}
+
+.deleteConfirm {
+  background-color: #f43f5e !important;
+}
+
+.deleteConfirm:hover {
+  background-color: #cc2e49 !important;
+}
+
+.deleteConfirm:disabled {
+  background-color: #f5c6cb !important;
+  cursor: not-allowed;
+}
+
+.sortableHeader {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.sortIcons {
+  display: flex;
+  flex-direction: column;
+  line-height: 1;
+}
+
+.sortIcon {
+  color: #ccc;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.activeAsc {
+  color: #27ae60;
+}
+.activeDesc {
+  color: #e74c3c;
+}
+
+.checkboxContainer {
+  display: block;
+  position: relative;
+  cursor: pointer;
+  user-select: none;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+}
+
+.checkboxAll {
+  padding: 0 !important;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.selectAllText {
+  margin-right: 8px;
+  font-weight: normal;
+  font-size: 14px;
+}
+
+.checkboxContainer input {
+  position: absolute;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.customCheckbox {
+  position: relative;
+  display: inline-block;
+  width: 20px;
+  height: 20px;
+  background-color: #eee;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+}
+
+.checkboxContainer input:checked ~ .customCheckbox {
+  background-color: #2196f3;
+  border-color: #2196f3;
+}
+
+.customCheckbox::after {
+  content: "";
+  position: absolute;
+  display: none;
+  left: 6px;
+  top: 1px;
+  width: 5px;
+  height: 10px;
+  border: solid #fff;
+  border-width: 0 3px 3px 0;
+  transform: rotate(45deg);
+}
+
+.checkboxContainer input:checked ~ .customCheckbox::after {
+  display: block;
+}
+
+.headTitle button:hover {
+  background-color: #367dc4;
+  transition: all 0.1s ease-in-out;
+}
+
+.title {
+  display: flex;
+  align-items: center;
+}
+
+.title h2 {
+  font-size: 24px;
+  font-weight: 400;
+  padding: 0 7px;
+}
+
+.tableProducts {
+  width: 100%;
+  height: 480px;
+  border-radius: 30px;
+  border: 1px solid #e4e4e4;
+  border-spacing: 0;
+  overflow: hidden;
+  text-align: right;
+}
+
+.tableProducts table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: auto;
+}
+
+.tableProducts thead th {
+  background-color: #f2f2f2;
+  height: 60px;
+  border: none;
+  font-size: 14px;
+  font-weight: 500;
+  padding: 0 40px;
+}
+
+.tableProducts thead th:first-child {
+  border-top-right-radius: 30px;
+}
+.tableProducts thead th:last-child {
+  border-top-left-radius: 30px;
+}
+
+.tableProducts tbody td {
+  height: 60px;
+  padding: 0 40px;
+  border-bottom: 2px solid #f2f2f2;
+  font-size: 14px;
+  font-weight: 400;
+}
+
+.tableProducts .rowNumber {
+  width: 150px;
+}
+
+.tableProducts .nameProducts {
+  width: 200px;
+}
+
+.tableProducts .quantity {
+  width: 150px;
+}
+
+.tableProducts .price {
+  width: 180px;
+}
+
+.tableProducts .idStyles {
+  width: 150px;
+}
+
+.tableProducts .buttons {
+  width: 180px;
+  padding: 0;
+}
+
+.tableProducts input {
+  padding: 0 5px;
+}
+
+.action {
+  width: 100%;
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 10px;
+  padding-left: 30px;
+}
+
+.copyIcon {
+  width: 20px;
+  height: 20px;
+  color: #ffc300;
+}
+
+.copiedText {
+  font-family: "Vazirmatn", sans-serif;
+  font-size: 12px;
+  font-weight: 400;
+}
+
+.action button {
+  background-color: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  margin: 0 2px;
+}
+
+.action button:hover {
+  transform: scale(1.3);
+  transition: all 0.1s ease-in-out;
+}
+
+.noProductsText {
+  text-align: center;
+}
+
+.pagination {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px 0 0;
+  gap: 12px;
+  direction: rtl;
+}
+
+.pagination button {
+  width: 35px;
+  height: 35px;
+  border-radius: 42px;
+  border: 2px solid #8d8d8d80;
+  background-color: #fff;
+  color: #8d8d8d80;
+  font-family: "Vazirmatn", sans-serif;
+  font-size: 16px;
+  font-weight: 500;
+  cursor: pointer;
+  outline: none;
+}
+
+.pagination button:hover {
+  border-color: #55a3f0;
+  color: #55a3f0;
+  transition: all 0.1s ease-in-out;
+}
+
+.pagination .activePage {
+  background-color: #55a3f0;
+  color: #fff;
+  border-color: #55a3f0;
+}
+
+.pagination .activePage:hover {
+  color: #fff;
+}
+
+.ellipsis {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  color: #a0a0a0;
+}
+
+@media (max-width: 1200px) {
+  .tableProducts thead th,
+  .tableProducts tbody td {
+    padding: 0 20px;
+  }
+}
+
+@media (max-width: 1024px) {
+  .searchProduct {
+    width: 300px;
+  }
+
+  .title h2 {
+    font-size: 22px;
+  }
+}
+
+@media (max-width: 768px) {
+  .header {
+    flex-direction: column;
+    height: auto;
+    padding: 10px;
+    gap: 10px;
+  }
+  .adminStyles {
+    width: 100%;
+    border-right: none;
+    justify-content: space-between;
+  }
+  .searchProduct {
+    width: 100%;
+  }
+
+  .headTitle {
+    flex-direction: column-reverse;
+    gap: 20px;
+    padding: 20px 0;
+  }
+
+  .title {
+    width: 100%;
+    justify-content: center;
+  }
+  .buttonContainer {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .tableProducts .idStyles {
+    display: none;
+  }
+
+  .tableProducts thead th,
+  .tableProducts tbody td {
+    padding: 0 10px;
+    font-size: 13px;
+  }
+
+  .action {
+    padding-left: 10px;
+  }
+}
+
+@media (max-width: 480px) {
+  .headTitle button {
+    width: 110px;
+    height: 40px;
+    font-size: 14px;
+  }
+
+  .buttonContainer {
+    width: auto;
+  }
+
+  .tableProducts .rowNumber {
+    display: none;
+  }
+
+  .tableProducts thead th,
+  .tableProducts tbody td {
+    padding: 0 8px;
+  }
+
+  .tableProducts {
+    height: auto;
+    border-radius: 20px;
+  }
+
+  .action {
+    gap: 5px;
+  }
+  .action button {
+    transform: scale(0.9);
+  }
+  .action button:hover {
+    transform: scale(1.1);
+  }
+
+  .pagination button {
+    width: 30px;
+    height: 30px;
+    font-size: 14px;
+  }
+}
+
+@media (max-width: 360px) {
+  .title h2 {
+    font-size: 20px;
+  }
+
+  .tableProducts .quantity {
+    display: none;
+  }
+
+  .copiedText {
+    display: none;
+  }
+}

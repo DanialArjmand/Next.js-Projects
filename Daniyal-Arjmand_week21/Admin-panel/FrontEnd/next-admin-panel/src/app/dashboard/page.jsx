@@ -1,16 +1,14 @@
 "use client";
 
-import { useState, useMemo, useEffect } from "react";
+import { useState, useEffect } from "react";
 import { useSearchParams, useRouter, usePathname } from "next/navigation";
 import { useQueryClient } from "@tanstack/react-query";
 
-import AddModal from "../components/modals/AddModal";
-import EditModal from "../components/modals/EditModal";
-import DeleteModal from "../components/modals/DeleteModal";
 import Pagination from "../components/Pagination";
 import { ProductsTable } from "../components/ProductsComponents/ProductsTable";
 import { ProductsHeader } from "../components/ProductsComponents/ProductsHeader";
 import { ProductsActions } from "../components/ProductsComponents/ProductsActions";
+import { ProductsModals } from "../components/ProductsComponents/ProductsModals";
 
 import { useAuth } from "../context/AuthContext";
 import { useProductsQuery } from "../hooks/useProductsQuery";
@@ -19,29 +17,36 @@ import { useSorting } from "../hooks/useSorting";
 import useDebouncedValue from "../hooks/useDebouncedValue";
 import { usePagination } from "../hooks/usePagination";
 import { useBulkActions } from "../hooks/useBulkActions";
+import { useModalManager } from "../hooks/useModalManager";
 import { PAGE_SIZE } from "../constants/pagination";
 import styles from "./page.module.css";
 
-function DashboardPage() {
+export default function DashboardPage() {
   const queryClient = useQueryClient();
   const { username, logout } = useAuth();
-
-  const { page, setPage } = usePagination();
-
   const router = useRouter();
   const pathname = usePathname();
   const searchParams = useSearchParams();
 
-  const [searchTerm, setSearchTerm] = useState("");
+  const { page, setPage } = usePagination();
+
+  const searchFromUrl = searchParams.get("search") || "";
+
+  const [searchTerm, setSearchTerm] = useState(searchFromUrl);
   const debouncedSearchTerm = useDebouncedValue(searchTerm, 500);
 
   const { sortConfig, handleSort, sortWithMemo } = useSorting();
+
   const {
     data: queryData,
     isLoading,
     isError,
     error,
-  } = useProductsQuery({ page, limit: PAGE_SIZE, name: debouncedSearchTerm });
+  } = useProductsQuery({
+    page: Number(searchParams.get("page")) || 1,
+    limit: PAGE_SIZE,
+    name: searchFromUrl,
+  });
 
   const products = queryData?.data ?? [];
   const totalPages = queryData?.totalPages ?? 1;
@@ -58,17 +63,10 @@ function DashboardPage() {
     resetBulkActions,
   } = useBulkActions(sortedProducts);
 
-  const [modalState, setModalState] = useState({ type: null, data: null });
-  const [copiedId, setCopiedId] = useState(null);
-  const openModal = (type, data = null) => setModalState({ type, data });
-  const closeModal = () => setModalState({ type: null, data: null });
+  const { modalState, openModal, closeModal, deleteModalTitle } =
+    useModalManager(selectedIds);
 
-  const {
-    addProductMutation,
-    updateProductMutation,
-    deleteProductMutation,
-    bulkDeleteMutation,
-  } = useProductMutations({
+  const mutations = useProductMutations({
     onAddSuccess: () =>
       queryClient.invalidateQueries({ queryKey: ["products"] }),
     onUpdateSuccess: () =>
@@ -85,82 +83,39 @@ function DashboardPage() {
   });
 
   const addProductHandler = (data) =>
-    addProductMutation.mutate({
+    mutations.addProductMutation.mutate({
       ...data,
       price: Number(data.price),
       quantity: Number(data.quantity),
     });
-
   const updateProductHandler = (data) =>
-    updateProductMutation.mutate({
+    mutations.updateProductMutation.mutate({
       ...modalState.data,
       ...data,
       price: Number(data.price),
       quantity: Number(data.quantity),
     });
-
   const handleConfirmDeletion = () => {
     if (modalState.type === "DELETE")
-      deleteProductMutation.mutate(modalState.data);
+      mutations.deleteProductMutation.mutate(modalState.data);
     else if (modalState.type === "BULK_DELETE")
-      bulkDeleteMutation.mutate(selectedIds);
+      mutations.bulkDeleteMutation.mutate(selectedIds);
     closeModal();
   };
 
-  const handleCopyId = async (id) => {
-    try {
-      await navigator.clipboard.writeText(id);
-      setCopiedId(id);
-      setTimeout(() => setCopiedId(null), 2000);
-    } catch (err) {
-      console.error("خطا در کپی کردن شناسه: ", err);
-    }
-  };
-
-  const deleteModalTitle = useMemo(() => {
-    if (modalState.type === "DELETE" && modalState.data) {
-      return (
-        <>
-          آیا از حذف محصول{" "}
-          <span className={styles.highlightedName}>
-            «{modalState.data.name}»
-          </span>{" "}
-          مطمئن هستید؟
-        </>
-      );
-    }
-    if (modalState.type === "BULK_DELETE") {
-      return (
-        <>
-          آیا از حذف{" "}
-          <span className={styles.highlightedName}>«{selectedIds.length}»</span>{" "}
-          محصول مطمئن هستید؟
-        </>
-      );
-    }
-    return "";
-  }, [modalState, selectedIds.length]);
-
   useEffect(() => {
-    const currentSearchInUrl = searchParams.get("search") || "";
-    if (debouncedSearchTerm !== currentSearchInUrl) {
-      const params = new URLSearchParams(searchParams);
-      if (debouncedSearchTerm) {
-        params.set("search", debouncedSearchTerm);
-        params.set("page", "1");
-      } else {
-        params.delete("search");
-      }
+    const params = new URLSearchParams(searchParams.toString());
+    if (debouncedSearchTerm) {
+      params.set("search", debouncedSearchTerm);
+      params.set("page", "1");
+    } else {
+      params.delete("search");
+    }
+
+    if (searchParams.toString() !== params.toString()) {
       router.push(`${pathname}?${params.toString()}`);
     }
   }, [debouncedSearchTerm, pathname, router, searchParams]);
-
-  useEffect(() => {
-    const searchFromUrl = searchParams.get("search") || "";
-    if (searchTerm !== searchFromUrl) {
-      setSearchTerm(searchFromUrl);
-    }
-  }, [searchParams]);
 
   return (
     <div className={styles.pageContainer}>
@@ -180,108 +135,27 @@ function DashboardPage() {
             openAddModal={() => openModal("ADD")}
             openBulkDeleteModal={() => openModal("BULK_DELETE")}
             selectedIds={selectedIds}
-            isBulkDeleting={bulkDeleteMutation.isLoading}
+            isBulkDeleting={mutations.bulkDeleteMutation.isLoading}
           />
 
           <div dir="rtl" className={styles.tableProducts}>
-            <table>
-              <thead>
-                <tr>
-                  {isBulkDeleteMode && (
-                    <th className={styles.checkboxAll}>
-                      <label className={styles.checkboxContainer}>
-                        <input
-                          type="checkbox"
-                          checked={areAllOnPageSelected}
-                          onChange={handleSelectAll}
-                        />
-                        <span className={styles.customCheckbox}></span>
-                        <span className={styles.selectAllText}>انتخاب همه</span>
-                      </label>
-                    </th>
-                  )}
-                  <th className={styles.rowNumber}>ردیف</th>
-                  <th className={styles.nameProducts}>نام کالا</th>
-                  <th className={styles.quantity}>
-                    <div className={styles.sortableHeader}>
-                      موجودی
-                      <div className={styles.sortIcons}>
-                        <span
-                          onClick={() => handleSort("quantity", "descending")}
-                          className={`${styles.sortIcon} ${
-                            sortConfig.key === "quantity" &&
-                            sortConfig.direction === "descending"
-                              ? styles.activeDesc
-                              : ""
-                          }`}
-                        >
-                          ▲
-                        </span>
-                        <span
-                          onClick={() => handleSort("quantity", "ascending")}
-                          className={`${styles.sortIcon} ${
-                            sortConfig.key === "quantity" &&
-                            sortConfig.direction === "ascending"
-                              ? styles.activeAsc
-                              : ""
-                          }`}
-                        >
-                          ▼
-                        </span>
-                      </div>
-                    </div>
-                  </th>
-                  <th className={styles.price}>
-                    <div className={styles.sortableHeader}>
-                      قیمت
-                      <div className={styles.sortIcons}>
-                        <span
-                          onClick={() => handleSort("price", "descending")}
-                          className={`${styles.sortIcon} ${
-                            sortConfig.key === "price" &&
-                            sortConfig.direction === "descending"
-                              ? styles.activeDesc
-                              : ""
-                          }`}
-                        >
-                          ▲
-                        </span>
-                        <span
-                          onClick={() => handleSort("price", "ascending")}
-                          className={`${styles.sortIcon} ${
-                            sortConfig.key === "price" &&
-                            sortConfig.direction === "ascending"
-                              ? styles.activeAsc
-                              : ""
-                          }`}
-                        >
-                          ▼
-                        </span>
-                      </div>
-                    </div>
-                  </th>
-                  <th className={styles.idStyles}>شناسه کالا</th>
-                  <th className={styles.buttons}></th>
-                </tr>
-              </thead>
-              <tbody>
-                <ProductsTable
-                  isLoading={isLoading}
-                  isError={isError}
-                  error={error}
-                  products={sortedProducts}
-                  debouncedSearchTerm={debouncedSearchTerm}
-                  isBulkDeleteMode={isBulkDeleteMode}
-                  selectedIds={selectedIds}
-                  handleSelectProduct={handleSelectProduct}
-                  page={page}
-                  copiedId={copiedId}
-                  handleCopyId={handleCopyId}
-                  openEditModal={(product) => openModal("EDIT", product)}
-                  openDeleteModal={(product) => openModal("DELETE", product)}
-                />
-              </tbody>
-            </table>
+            <ProductsTable
+              isLoading={isLoading}
+              isError={isError}
+              error={error}
+              products={sortedProducts}
+              debouncedSearchTerm={debouncedSearchTerm}
+              isBulkDeleteMode={isBulkDeleteMode}
+              selectedIds={selectedIds}
+              handleSelectProduct={handleSelectProduct}
+              areAllOnPageSelected={areAllOnPageSelected}
+              handleSelectAll={handleSelectAll}
+              page={page}
+              sortConfig={sortConfig}
+              handleSort={handleSort}
+              openEditModal={(product) => openModal("EDIT", product)}
+              openDeleteModal={(product) => openModal("DELETE", product)}
+            />
           </div>
 
           {totalPages > 1 && (
@@ -293,33 +167,17 @@ function DashboardPage() {
           )}
         </main>
 
-        <AddModal
-          isOpen={modalState.type === "ADD"}
-          onClose={closeModal}
-          onAddProduct={addProductHandler}
-          isSubmitting={addProductMutation.isLoading}
-        />
-        <EditModal
-          isOpen={modalState.type === "EDIT"}
-          onClose={closeModal}
-          product={modalState.data}
-          onUpdateProduct={updateProductHandler}
-          isSubmitting={updateProductMutation.isLoading}
-        />
-        <DeleteModal
-          isOpen={
-            modalState.type === "DELETE" || modalState.type === "BULK_DELETE"
-          }
-          onClose={closeModal}
-          onConfirm={handleConfirmDeletion}
-          title={deleteModalTitle}
-          isSubmitting={
-            deleteProductMutation.isLoading || bulkDeleteMutation.isLoading
-          }
+        <ProductsModals
+          modalState={modalState}
+          closeModal={closeModal}
+          addProductHandler={addProductHandler}
+          updateProductHandler={updateProductHandler}
+          handleConfirmDeletion={handleConfirmDeletion}
+          deleteModalTitle={deleteModalTitle}
+          selectedIds={selectedIds}
+          mutations={mutations}
         />
       </div>
     </div>
   );
 }
-
-export default DashboardPage;

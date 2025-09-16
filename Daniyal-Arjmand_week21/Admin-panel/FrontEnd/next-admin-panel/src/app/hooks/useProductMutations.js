@@ -6,6 +6,16 @@ import {
   toastSuccess,
 } from "../utils/toastHelper";
 
+const getMutationErrorMessage = (error) => {
+  const apiMessage = error?.response?.data?.message || "";
+
+  if (apiMessage.toLowerCase() === "invalid or expired token") {
+    return "دسترسی شما نامعتبر یا منقضی شده است. لطفاً مجدداً وارد شوید.";
+  }
+
+  return apiMessage || "خطایی در انجام عملیات رخ داد.";
+};
+
 export function useProductMutations({
   onAddSuccess,
   onUpdateSuccess,
@@ -21,7 +31,7 @@ export function useProductMutations({
     },
     onError: (error) => {
       onAnyError?.(error);
-      toastError(error?.response?.data?.message);
+      toastError(getMutationErrorMessage(error));
     },
   });
 
@@ -34,7 +44,7 @@ export function useProductMutations({
     },
     onError: (error) => {
       onAnyError?.(error);
-      toastError(error?.response?.data?.message);
+      toastError(getMutationErrorMessage(error));
     },
   });
 
@@ -46,7 +56,7 @@ export function useProductMutations({
     },
     onError: (error) => {
       onAnyError?.(error);
-      toastError(error?.response?.data?.message);
+      toastError(getMutationErrorMessage(error));
     },
   });
 
@@ -58,7 +68,7 @@ export function useProductMutations({
     },
     onError: (error) => {
       onAnyError?.(error);
-      toastError(error?.response?.data?.message);
+      toastError(getMutationErrorMessage(error));
     },
   });
 
